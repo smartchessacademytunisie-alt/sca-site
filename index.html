@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Chess Academy — Sousse et Tunis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1B1A;--ink2:#18302D;--sand:#EFE7D6;--paper:#FBF8F1;--sage:#8FA79A;--brick:#A8412A;--line:#D9CFB9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;font-weight:700}
+.ser{font-family:Fraunces,serif}
+
+/* ticker */
+.tick{background:var(--ink);color:var(--sand);overflow:hidden;white-space:nowrap;font-size:14px;padding:9px 0}
+.tick div{display:inline-block;animation:tick 38s linear infinite}
+.tick span{margin:0 34px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.hw{max-width:1360px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:20px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:24px;letter-spacing:-.01em}
+.lgw{white-space:nowrap;flex:none;display:flex;align-items:center;gap:12px}.mk{background:#000;border-radius:12px;width:46px;height:54px;display:grid;place-items:center;flex:none}.mk img{width:27px;height:auto;display:block}.flogo{width:190px;max-width:100%;mix-blend-mode:lighten;margin:-14px 0 6px -14px}
+.logo small{font-family:Barlow;font-weight:500;font-size:13px;letter-spacing:.14em;display:block;color:var(--ink2);text-transform:uppercase}
+nav{display:flex;gap:22px;align-items:center;white-space:nowrap}nav .btn{white-space:nowrap}@media(max-width:1500px){nav{gap:16px}nav a.l{font-size:14px}.hw{gap:14px;padding:14px 20px}}nav a.l[href="#presse"],nav a.l[href="#partenaires"],nav a.l[href="#programmes"]{display:none}nav a.l[href="#coachs"]{display:none}@media(max-width:1330px){nav a.l[href="#beat-the-coach"],nav a.l[href="#agenda"],nav a.l[href="#horaires"]{display:none}}
+nav a.l{font-weight:600;font-size:15px;position:relative;padding:4px 0}
+nav a.l::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--brick);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a.l:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:12px 20px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:var(--brick);transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.o:hover{background:var(--sand);color:var(--ink)}
+@media(max-width:860px){nav a.l{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;color:var(--paper);text-align:center;overflow:hidden;background:var(--ink)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;animation:kb 22s ease-out forwards;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,26,.2),rgba(15,27,26,.85))}
+.hc{position:relative;z-index:2;max-width:980px;padding:0 24px}
+.hc h1{font-size:clamp(44px,8vw,104px);line-height:.98}
+.w{display:inline-block;overflow:hidden;vertical-align:top}
+.w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.hc p{font-size:19px;max-width:620px;margin:26px auto 34px;opacity:0;animation:fd 1s .9s forwards}
+.hc .bt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fd 1s 1.15s forwards}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:22px;left:50%;z-index:2;width:1px;height:54px;background:rgba(255,255,255,.35);overflow:hidden}
+.scroll::after{content:"";display:block;width:1px;height:20px;background:#fff;animation:sc 1.8s infinite}
+@keyframes sc{from{transform:translateY(-20px)}to{transform:translateY(54px)}}
+
+/* sections */
+.sec{max-width:1240px;margin:auto;padding:110px 28px}
+.sec h2{font-size:clamp(34px,5vw,58px);line-height:1.04;max-width:760px}
+.sub{max-width:620px;margin-top:16px;color:#3a4a47;font-size:18px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* stats */
+.stats{background:var(--ink);color:var(--paper)}
+.stats .g{max-width:1240px;margin:auto;padding:70px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
+.stats b{font-family:Fraunces,serif;font-size:clamp(44px,6vw,76px);display:block;line-height:1}
+.stats span{color:var(--sage);font-size:15px}
+
+/* news */
+.news{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:46px}
+.card{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);min-height:340px;display:flex;align-items:flex-end}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,27,26,.92))}
+.card .t{position:relative;z-index:2;padding:26px}
+.tag{display:inline-block;background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;padding:4px 10px;margin-bottom:12px;letter-spacing:.06em;text-transform:uppercase}
+.card h3{font-size:28px;line-height:1.1}
+.card.big{grid-row:span 2;min-height:560px}
+.card.big h3{font-size:clamp(30px,3.4vw,46px)}
+.card .d{opacity:.8;margin-top:8px;font-size:15px}
+@media(max-width:860px){.news{grid-template-columns:1fr}.card.big{min-height:420px}}
+
+.n3{grid-template-columns:repeat(3,1fr);margin-top:26px}.n3 .card{min-height:320px}@media(max-width:860px){.n3{grid-template-columns:1fr}}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:40px;border:1px solid var(--ink)}.ag>div{padding:24px;border-right:1px solid var(--ink);background:var(--paper)}.ag>div:last-child{border:0}.ag h4{font-size:22px;margin-bottom:12px}.ag p{margin-top:8px}.ag em{font-style:normal;font-size:12px;font-weight:700;background:var(--brick);color:#fff;padding:2px 8px;margin-left:6px}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:40px}.pr a{display:block;border-top:3px solid var(--ink);padding-top:18px;transition:border-color .3s}.pr a:hover{border-color:var(--brick)}.pr small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--brick)}.pr h3{font-size:28px;line-height:1.12;margin:10px 0}.pr p{color:#3a4a47}
+.fte{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:40px;border-top:3px solid var(--ink);padding-top:30px}.fte img{width:100%;display:block}.fte h3{font-size:clamp(28px,3.4vw,44px);line-height:1.08;margin:10px 0 14px}.fte small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--brick)}@media(max-width:860px){.fte{grid-template-columns:1fr}}
+.btc{background:var(--ink);color:var(--paper)}.btc .in2{max-width:1240px;margin:auto;padding:110px 28px;display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}.btc img{width:100%;max-width:420px;display:block;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(-2deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}.btc img:hover{transform:rotate(0) scale(1.03)}.btc h2{font-size:clamp(40px,6vw,76px);line-height:.98}.btc .sub{color:#c9c2b0}.btc ul{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border:1px solid #3a4a47}.btc li{padding:16px 18px;border-right:1px solid #3a4a47;border-bottom:1px solid #3a4a47}.btc li b{display:block;font-family:Fraunces,serif;font-size:26px}.btc li span{color:#a9b5ae;font-size:14px}@media(max-width:860px){.btc .in2{grid-template-columns:1fr;gap:40px}}
+.st4{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:34px;border:1px solid var(--ink)}.st4>div{padding:18px 20px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}.st4 b{display:block;font-size:42px;line-height:1}.st4 span{color:#3a4a47;font-size:15px}
+.fts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:3px solid var(--ink)}.ft{padding:28px 26px 30px 0}.ft h3{font-size:24px;line-height:1.15;margin-bottom:10px}.ft p{color:#3a4a47}@media(max-width:860px){.fts{grid-template-columns:1fr}}
+.hist{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:90px;align-items:start}.hist h3.big{font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin-bottom:20px}.hist p{color:#3a4a47;margin-bottom:14px;max-width:560px}.hist .hc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:3px solid var(--ink)}.hist .hc div{padding:22px 22px 24px 0;border-bottom:1px solid var(--line)}.hist .hc h4{font-family:Fraunces,serif;font-size:21px;line-height:1.15;margin-bottom:8px}.hist .hc p{font-size:15px;margin:0}
+.fnd{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;margin-top:60px}.fnd article{display:grid;grid-template-columns:42% 1fr;background:var(--sand)}.fnd img{width:100%;height:100%;object-fit:cover;display:block;min-height:280px}.fnd article>div{padding:28px}.fnd small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--brick)}.fnd h3{font-size:28px;margin:6px 0 10px}.fnd p{color:#3a4a47;font-size:15.5px}
+.moment{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:40px;margin-top:60px;align-items:center}.moment img{width:100%;display:block}.moment h3{font-size:30px;margin-bottom:10px}.moment p{color:#3a4a47;max-width:480px}
+@media(max-width:860px){.hist,.fnd,.moment{grid-template-columns:1fr;gap:28px}.fnd article{grid-template-columns:1fr}.hist .hc{grid-template-columns:1fr}}
+.el{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.el:hover{color:var(--brick)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;margin-top:40px}.pt{display:flex;flex-direction:column;gap:6px;transition:transform .3s}.pt:hover{transform:translateY(-4px)}.pt .lg{height:110px;display:grid;place-items:center;padding:16px;border:1px solid var(--line)}.pt .lg{overflow:hidden}.pt .lg img{width:auto;height:auto;max-width:100%;max-height:78px;object-fit:contain}.pt .lg img.rd{border-radius:50%;max-height:96px}.pt b{font-family:Fraunces,serif;font-size:18px;margin-top:8px}.pt span:last-child{font-size:14px;color:#3a4a47}
+.pt2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:50px}.pt2>div{background:var(--sand);padding:34px}.pt2 small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--brick)}.pt2 h3{font-size:30px;margin:8px 0 10px}.pt2 ul{margin:16px 0 0 18px}.pt2 li{margin-top:4px}
+.sm{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}.sm .ph{aspect-ratio:4/5}.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:30px;border:1px solid var(--ink)}.pk>div{padding:20px 22px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper)}.pk h4{font-size:22px}.pk p{color:#3a4a47;font-size:15px;margin-top:6px}.kids{background:var(--ink);color:var(--paper);padding:26px 28px;margin-top:30px}.kids h3{font-size:28px;margin-bottom:8px}.kids p{color:#d6cfbd}@media(max-width:860px){.sm{grid-template-columns:1fr;gap:34px}}
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
+.ph img{width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.ph.in img{clip-path:inset(0)}
+@media(max-width:860px){.ab{grid-template-columns:1fr;gap:30px}}
+
+/* schedule */
+.sched{background:var(--sand)}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);margin-top:44px;border:1px solid var(--ink)}
+.dy{border-right:1px solid var(--ink);background:var(--paper);min-width:0}
+.dy:last-child{border:0}
+.dy h4{background:var(--ink);color:var(--paper);padding:12px;font-size:17px}
+.dy.off h4{background:var(--sage);color:var(--ink)}
+.ev{padding:12px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s}
+.ev:hover{background:var(--sand);padding-left:18px}
+.ev b{display:block;font-size:15px;line-height:1.2}
+.ev small{color:#51615e;font-size:13px}
+.ev em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--ink);padding:1px 6px;margin-top:6px;text-transform:uppercase}
+.ev em.t{background:var(--brick);color:#fff;border-color:var(--brick)}
+.closed{padding:12px;color:#51615e;font-size:14px}
+@media(max-width:980px){.gr{grid-template-columns:1fr}.dy{border-right:0;border-bottom:1px solid var(--ink)}}
+
+.tabs{display:flex;gap:10px;margin-top:30px}.tb{font-family:Barlow Condensed,sans-serif;text-transform:uppercase;font-weight:700;font-size:18px;letter-spacing:.04em;padding:10px 26px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}.tb.on,.tb:hover{background:var(--ink);color:var(--paper)}.gr[hidden]{display:none}.gr{margin-top:20px}
+/* acc */
+details{border:1px solid var(--ink);background:var(--paper);margin-top:12px}
+summary{cursor:pointer;padding:20px 24px;font-family:Fraunces,serif;font-size:24px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:30px;transition:transform .35s}
+details[open] summary::after{transform:rotate(45deg)}
+details>div{padding:0 24px 22px;color:#3a4a47;max-width:780px}
+
+/* coaches */
+.co{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}@media(max-width:860px){.co{grid-template-columns:1fr 1fr}}@media(max-width:520px){.co{grid-template-columns:1fr}}
+.cc .pic{aspect-ratio:3/4;background:var(--sand);overflow:hidden;display:grid;place-items:center;color:var(--sage);font-family:Fraunces;font-size:60px}
+.cc .pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s}
+.cc:hover .pic img{transform:scale(1.05)}
+.cc h3{font-size:26px;margin-top:14px;line-height:1.1}
+.cc p{color:#51615e}
+.br{margin-top:56px;font-size:30px}
+
+/* cta + footer */
+.cta{background:var(--ink2);color:var(--paper);text-align:center}
+.cta .sec{padding:100px 28px}
+.cta h2{margin:auto}
+footer{background:var(--ink);color:var(--sand);padding:56px 28px 36px}
+.fg{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+footer h5{font-size:16px;margin-bottom:10px}
+footer p,footer a{color:#c9c2b0;font-size:15px;display:block}
+footer a:hover{color:#fff}
+
+/* modal */
+dialog{border:0;margin:auto;padding:0;max-width:560px;width:92%;background:var(--paper)}
+dialog::backdrop{background:rgba(15,27,26,.7);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.mb{padding:34px}
+.mb h3{font-size:32px}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.soc .btn{display:inline-flex;align-items:center;gap:9px}.btn.wa{background:#1f8f4e;color:#fff}.btn.fbk{background:#1877f2;color:#fff}
+#reg form{display:grid;gap:12px;margin-top:14px}#reg label{display:grid;gap:5px;font-size:14px;font-weight:600}#reg input:not([type=radio]),#reg select,#reg textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:0}#reg input:focus-visible,#reg select:focus-visible,#reg textarea:focus-visible{outline:2px solid var(--brick)}#reg .fr{display:flex;gap:20px}#reg .fr label{display:flex;gap:8px;align-items:center;font-weight:500}.rsub{color:#3a4a47;font-size:15px}.rmsg{font-size:15px;min-height:1.2em}.rmsg.err{color:var(--brick)}#reg .mb{max-height:86vh;overflow:auto}
+.mb .r{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.mb .x{float:right;background:none;border:0;font-size:28px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w i,.hc p,.hc .bt{opacity:1!important;transform:none!important}.ph img{clip-path:none!important}}
+</style>
+<link rel="icon" href="img/knight.png"></head>
+<body>
+
+<div class="tick" aria-label="Annonces"><div>
+<span>Championnat de Tunisie Subsidiaire : du 12 au 17 décembre 2026</span><span>Championnat de Tunisie des Jeunes : du 17 au 22 décembre 2026</span><span>Smart Chess Academy, 1ʳᵉ association de Tunisie par le nombre de licenciés</span><span>Sousse et Tunis : deux sites, une même méthode</span><span>Championnat de Tunisie Subsidiaire : du 12 au 17 décembre 2026</span><span>Championnat de Tunisie des Jeunes : du 17 au 22 décembre 2026</span><span>Smart Chess Academy, 1ʳᵉ association de Tunisie par le nombre de licenciés</span><span>Sousse et Tunis : deux sites, une même méthode</span>
+</div></div>
+
+<header><div class="hw">
+<a href="#top" class="logo lgw"><span class="mk"><img src="img/knight.png" alt="" width="30" height="43"></span><span>Smart Chess Academy<small>Sousse · Tunis</small></span></a>
+<nav>
+<a class="l" href="#news">News</a><a class="l" href="#beat-the-coach">Beat the Coach</a><a class="l" href="#summer">Summer Camp</a><a class="l" href="#agenda">Agenda</a><a class="l" href="#presse">Presse</a><a class="l" href="#partenaires">Partenaires</a><a class="l" href="#academie">À propos</a><a class="l" href="#horaires">Horaires</a><a class="l" href="#programmes">Programmes</a><a class="l" href="#coachs">Coachs</a><a class="l" href="https://app.smartchessacademy.com/login">Espace membres</a>
+<a class="btn o" href="https://www.smartchessacademy.com/registration" style="color:var(--ink)">S'inscrire</a><button class="btn" id="oc">Nous contacter</button>
+</nav></div></header>
+
+<main id="top">
+<section class="hero">
+<img src="img/vie1.jpg" alt="Élèves de Smart Chess Academy en tournoi">
+<div class="hc">
+<h1 class="cond">
+<span class="w"><i style="animation-delay:.1s">Former</i></span> <span class="w"><i style="animation-delay:.2s">des</i></span> <span class="w"><i style="animation-delay:.3s">champions</i></span><br>
+<span class="w"><i style="animation-delay:.45s">à</i></span> <span class="w"><i style="animation-delay:.55s">l'échiquier</i></span> <span class="w"><i style="animation-delay:.65s">et</i></span> <span class="w"><i style="animation-delay:.75s">au-delà</i></span>
+</h1>
+<p>Première association de Tunisie par le nombre de licenciés selon la fédération, avec des coachs qualifiés à Sousse et à Tunis. Vos enfants y apprennent à se concentrer, à réfléchir et à gagner en confiance.</p>
+<div class="bt"><a class="btn" href="https://www.smartchessacademy.com/registration" style="background:var(--sand);color:var(--ink)">S'inscrire</a><a class="btn o" href="#horaires">Voir les horaires</a><a class="btn o" href="#news">Dernières news</a></div>
+</div>
+<div class="scroll"></div>
+</section>
+
+<section class="stats"><div class="g">
+<div class="rv"><b data-n="142">0</b><span>licenciés : 1ʳᵉ association de Tunisie, saison 2026 (FTE)</span></div>
+<div class="rv"><b data-n="2">0</b><span>sites : Sousse et Tunis</span></div>
+<div class="rv"><b data-n="4">0</b><span>niveaux : Débutants, Improvers, Intermédiaire, Avancé</span></div>
+<div class="rv"><b data-n="4">0</b><span>coachs pour vous accompagner</span></div>
+<div class="rv"><b data-n="6">0</b><span>jours d'ouverture par semaine</span></div>
+</div></section>
+
+<section class="sec" id="news">
+<h2 class="cond rv">News de l'académie</h2>
+<p class="sub rv">Tournois, résultats, stages et vie de l'académie. Un nouvel article à chaque événement.</p>
+<div class="news">
+<a href="/agenda-decembre" class="card big rv"><img src="img/agenda-decembre.jpg" alt="Agenda Smart de décembre 2026"><div class="t"><span class="tag">À la une</span><h3 class="ser">Agenda Smart : le programme du 11 au 31 décembre</h3><p class="d">7 décembre 2026 · Stage gratuit de préparation au championnat de Tunisie, séance parents, tournoi de Monastir et tournois internes.</p></div></a>
+<a href="#" class="card rv"><img src="img/vie1.jpg" alt="Summer Camp"><div class="t"><span class="tag">Summer Camp</span><h3 class="ser">Retour en images sur le Summer Camp</h3><p class="d">29 août 2026 · Défis, compétitions et bravo à nos champions. Inscriptions 2026-2027 dès le 7 septembre.</p></div></a>
+<a href="#" class="card rv"><img src="img/vie2.jpg" alt="Tournoi annuel"><div class="t"><span class="tag">Tournoi</span><h3 class="ser">Tournoi annuel : médailles pour chaque niveau</h3><p class="d">10 septembre 2026 · Ouvert de B1 à Avancé, avec un prix et une médaille pour les gagnants de chaque niveau.</p></div></a>
+</div>
+<div class="news n3">
+<a href="#" class="card rv"><img src="img/sahel.jpg" alt="Soirée Blitz"><div class="t"><span class="tag">Sahel Chess Festival</span><h3 class="ser">Retour sur la soirée Blitz</h3><p class="d">29 octobre 2026 · Une soirée rythmée, une ambiance conviviale et beaucoup de concentration.</p></div></a>
+<a href="#presse" class="card rv"><img src="img/classement-fte.png" alt="Classement FTE 2026" style="object-position:center 40%"><div class="t"><span class="tag">Fédération</span><h3 class="ser">Première association de Tunisie par le nombre de licenciés</h3><p class="d">22 novembre 2026 · 142 licenciés selon le classement de la Fédération tunisienne des échecs.</p></div></a>
+<a href="#" class="card rv"><img src="img/festival-groupe.png" alt="Équipe de l'académie à Monastir"><div class="t"><span class="tag">À la une</span><h3 class="ser">Sahel Chess Festival : un record pour l'académie</h3><p class="d">1ᵉʳ novembre 2026 · 10 prix dont 9 médailles, et une présence dans les 6 opens. 24 joueurs ont porté nos couleurs à l'Hôtel El Habib, Monastir.</p></div></a>
+</div></section>
+
+<section class="btc" id="beat-the-coach"><div class="in2">
+<div class="rv"><img src="img/beat-the-coach.png" alt="Affiche du tournoi Beat the Coach du 7 août 2026"></div>
+<div><h2 class="cond rv">Beat<br>the Coach</h2>
+<p class="sub rv">Pensez-vous avoir le niveau pour battre les coachs de l'académie ? Une série de tournois homologués où les joueurs défient directement nos entraîneurs.</p>
+<ul class="rv">
+<li><b>Homologué</b><span>Tournoi comptant pour le classement</span></li>
+<li><b>3 min + 2 s</b><span>Cadence blitz</span></li>
+<li><b>25 DT</b><span>Frais d'inscription</span></li>
+<li><b>200 DT</b><span>1er prix, puis 100 DT et 80 DT</span></li>
+<li><b>Bons d'achat 100 DT</b><span>Meilleur joueur et 2ᵉ de l'académie, meilleure joueuse, meilleur U18, meilleur U14</span></li>
+<li><b>3 éditions en 2026</b><span>17 mai, 24 juillet, 7 août</span></li>
+</ul>
+<p class="rv" style="margin-top:26px;color:#c9c2b0">Cité Ennasr 2, Avenue Hédi Nouira, Immeuble Mirmar Bloc B, Tunis · 28 776 432</p>
+<p class="rv" style="margin-top:22px"><button class="btn" id="oc3" style="background:var(--sand);color:var(--ink)">Être prévenu de la prochaine édition</button></p>
+</div></div></section>
+
+<section class="sec" id="summer"><div class="sm">
+<div class="ph rv"><img src="img/vie2.jpg" alt="Partie d’échecs en plein air au Summer Camp Smart Chess Academy"></div>
+<div><h2 class="cond rv">Summer Camp du 15 juin au 30 août</h2>
+<p class="sub rv">Un Summer Camp spécial est organisé tout l'été, avec tournoi et joueurs titrés. Restez connectés pour les prochaines annonces.</p>
+<div class="kids rv"><h3 class="ser">Smart Kids Pack d'été</h3><p>Un programme éducatif et ludique pour les enfants de 6 à 14 ans, du lundi au vendredi de 8h à 14h. Au programme : échecs, brain games, calcul mental, tactiques, tournois et plusieurs activités pour apprendre en s'amusant. Les places sont limitées. Disponible à Sousse et à Tunis.</p></div>
+<h3 class="cond rv" style="font-size:26px;margin-top:34px">Offres Summer 2026 pour tous les âges</h3>
+<div class="pk rv">
+<div><h4 class="cond">Pack Silver</h4><p>1 séance + tournoi</p></div>
+<div><h4 class="cond">Pack Gold</h4><p>2 séances + tournoi</p></div>
+<div><h4 class="cond">Pack Gold Plus</h4><p>3 séances + 1 séance privée par quinzaine</p></div>
+</div>
+<p class="rv" style="margin-top:28px"><button class="btn" id="oc4">Rester informé</button></p>
+</div></div></section>
+
+<section class="sec" id="agenda" style="padding-top:0">
+<h2 class="cond rv">Prochains tournois</h2>
+<p class="sub rv">Les dates des championnats sont données par la fédération et peuvent évoluer.</p>
+<div class="ag rv">
+<div><h4 class="cond">Novembre 2026</h4><p><b>Tournoi interne mensuel</b><br>Samedi 21 et dimanche 22 novembre</p></div>
+<div><h4 class="cond">Décembre 2026</h4><p><b>Tournoi interne mensuel</b><br>Du 7 au 13 décembre</p><p><b>Championnat de Tunisie des Jeunes</b><br>Du 17 au 22 décembre</p><p><b>Championnat de Tunisie Subsidiaire</b><br>Du 12 au 17 décembre</p><p><b>Championnat de Tunisie Féminin</b> <em>À confirmer</em><br>Fin décembre</p></div>
+<div><h4 class="cond">2027</h4><p><b>3ᵉ Sahel Chess Festival, à Sousse</b> <em>Prévu</em><br>Du 22 au 30 octobre 2027, pour les 60 ans de l'Interzonal de Sousse de 1967.</p><h4 class="cond" style="margin-top:22px">Janvier 2027</h4><p><b>Championnat arabe</b><br>Du 4 au 14 janvier, à Hammamet. Cadences classique, rapide et blitz.</p></div>
+</div></section>
+
+<section class="sec" id="academie">
+<div class="ab">
+<div><h2 class="cond rv">Une académie sérieuse, construite autour d'un vrai écosystème compétitif.</h2>
+<p class="sub rv">Fondée en 2025 par Dhafer Ktita, FIDE Instructor, et <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a>, Smart Chess Academy accompagne les élèves avec des cours structurés, une préparation aux tournois et une exposition internationale.</p>
+<div class="st4 rv"><div><b class="ser">300+</b><span>Adhérents</span></div><div><b class="ser">120+</b><span>Joueurs inscrits FIDE</span></div><div><b class="ser">2</b><span>Branches</span></div><div><b class="ser">2025</b><span>Année de création</span></div></div></div>
+<div class="ph rv"><img src="img/sahel.jpg" alt="Équipe Smart Chess Academy au Sahel Chess Festival"></div>
+</div>
+<div class="hist"><div><h3 class="ser big rv">Une académie construite autour de l'expérience, du matériel professionnel et de la vie associative.</h3>
+<p class="rv">Smart Chess Academy est née pour relier l'apprentissage, la pratique et la culture échiquéenne dans un cadre clair. Avec <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a>, dirigé par Hassen Abdellali et référence du matériel d'échecs, l'académie crée une vraie synergie entre <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a> et l'expérience de Dhafer Ktita en termes d'entraînement et de vie associative.</p>
+<p class="rv">Les élèves y trouvent des cours réguliers, une préparation aux compétitions, des rencontres avec des joueurs renommés et des événements originaux comme Beat the Coach. Cette dynamique s'étend aussi au <a class="el" href="https://sahelchessfestival.com/" target="_blank" rel="noopener">Sahel Chess Festival</a>, un festival porté par Hassen Abdellali, qui renforce le lien entre formation, compétition et communauté.</p></div>
+<div class="hc rv"><div><h4>Direction expérimentée</h4><p>Dhafer Ktita, gérant et cofondateur, est FIDE Instructor avec plus de 20 ans d'expérience comme joueur et entraîneur.</p></div><div><h4>Synergie avec <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a></h4><p>Avec Hassen Abdellali, fondateur de <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a>, l'académie relie matériel professionnel, événements et expérience d'entraînement.</p></div><div><h4>Coachs de haut niveau</h4><p>Oussema Douissa, numéro 7 tunisien, et Achref Lahbacha, joueur titré, font partie des coachs de référence de l'académie.</p></div><div><h4>Culture de tournoi</h4><p>Smart Chess Academy participe à des tournois nationaux et internationaux, organise Beat the Coach et s'inscrit dans l'énergie du <a class="el" href="https://sahelchessfestival.com/" target="_blank" rel="noopener">Sahel Chess Festival</a>, porté par Hassen Abdellali.</p></div></div></div>
+<div class="fnd"><article class="rv"><img src="img/dhafer.jpg" alt="Dhafer Ktita"><div><small>Gérant et cofondateur</small><h3 class="ser">Dhafer Ktita</h3><p>FIDE Instructor avec plus de 20 ans d'expérience comme joueur et entraîneur, Dhafer Ktita porte la vision sportive de Smart Chess Academy : former sérieusement, suivre chaque élève et ouvrir la porte vers la compétition.</p></div></article>
+<article class="rv"><img src="img/hassen.jpg" alt="Hassen Abdellali, Chess Mall"><div><small><a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a> et événements</small><h3 class="ser">Hassen Abdellali</h3><p>Propriétaire de <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a>, Hassen Abdellali contribue à rapprocher Smart Chess Academy du réseau matériel, DGT et événementiel. Il est aussi derrière le <a class="el" href="https://sahelchessfestival.com/" target="_blank" rel="noopener">Sahel Chess Festival</a>, ce qui donne au projet une dimension plus large que les cours : une vraie vie associative autour des échecs.</p></div></article></div>
+<div class="moment"><img class="rv" src="img/dhafer-johan.jpg" alt="Dhafer Ktita avec le GM Johan-Sebastian Christiansen"><div class="rv"><h3 class="ser">Rencontres internationales</h3><p>Dhafer Ktita avec le GM Johan-Sebastian Christiansen lors d'un événement animé autour de l'échange et du haut niveau. L'académie sponsorise des événements, organise des concepts originaux et invite des joueurs renommés.</p></div></div>
+<div class="fts"><div class="ft rv"><h3 class="ser">Développement orienté FIDE</h3><p>Plus de 120 adhérents sont inscrits à la fédération internationale des échecs, avec un encadrement construit autour du progrès compétitif.</p></div><div class="ft rv"><h3 class="ser">Coachs de haut niveau</h3><p>Les élèves s'entraînent avec des coachs expérimentés, dont des joueurs titrés comme Achref Lahbacha.</p></div><div class="ft rv"><h3 class="ser">Culture de tournoi</h3><p>L'académie prépare les élèves aux événements nationaux et internationaux, avec des résultats comme la victoire de Bilel Ben Hamida dans l'Open C.</p></div><div class="ft rv"><h3 class="ser">Beat the Coach</h3><p>Smart Chess Academy organise des événements originaux, dont Beat the Coach, qui transforme l'apprentissage en défi compétitif.</p></div><div class="ft rv"><h3 class="ser">Partenaire du <a class="el" href="https://sahelchessfestival.com/" target="_blank" rel="noopener">Sahel Chess Festival</a></h3><p>L'académie sponsorise le <a class="el" href="https://sahelchessfestival.com/" target="_blank" rel="noopener">Sahel Chess Festival</a> et expose les élèves à un environnement échiquéen sérieux.</p></div><div class="ft rv"><h3 class="ser">Réseau DGT & <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a></h3><p>Smart Chess Academy a été fondée avec <a class="el" href="https://chess-mall.tn/" target="_blank" rel="noopener">Chess Mall</a>, référence du matériel d'échecs et représentant exclusif DGT en Afrique du Nord.</p></div></div>
+<div class="pt2">
+<div class="rv"><small>Coach</small><h3 class="ser">Excellence d'entraînement</h3><p>Un cadre clair pour accompagner les élèves, suivre leur présence et organiser leur progression.</p><ul><li>Organisation des cours</li><li>Suivi des présences</li><li>Notes de suivi</li><li>Préparation aux tournois</li></ul></div>
+<div class="rv"><small>Joueur</small><h3 class="ser">Votre parcours aux échecs</h3><p>Progressez avec des cours structurés, des coachs expérimentés et des opportunités de compétition.</p><ul><li>Suivi FIDE</li><li>Cours de groupe et privés</li><li>Participation aux tournois</li><li>Retour des coachs</li></ul></div>
+</div>
+</section>
+
+<section class="sched" id="horaires"><div class="sec">
+<h2 class="cond rv">Horaires de la semaine</h2>
+<p class="sub rv">Planning des cours par niveau, à Sousse et à Tunis. Fermé le lundi.</p>
+<div class="tabs rv" role="tablist"><button class="tb on" data-g="g-sousse">Sousse</button><button class="tb" data-g="g-tunis">Tunis</button></div>
+<div class="gr rv" id="g-sousse"><div class="dy off"><h4 class="cond">Lundi</h4><p class="closed">Fermé</p></div><div class="dy"><h4 class="cond">Mardi</h4><div class="ev"><b>Débutants · pratique</b><small>16h30 – 18h00</small><br><small>Bouraoui Ben Cherifa</small></div></div><div class="dy"><h4 class="cond">Mercredi</h4><div class="ev"><b>Débutants</b><small>16h00 – 17h30</small><br><small>Bouraoui Ben Cherifa</small></div></div><div class="dy"><h4 class="cond">Jeudi</h4><div class="ev"><b>Débutants</b><small>15h30 – 17h00</small><br><small>Bouraoui Ben Cherifa</small></div><div class="ev"><b>Improvers</b><small>16h00 – 17h30</small><br><small>Bouraoui Ben Cherifa</small></div></div><div class="dy"><h4 class="cond">Vendredi</h4><div class="ev"><b>Intermédiaire · pratique</b><small>17h00 – 18h30</small><br><small>Dhafer Ktita</small></div></div><div class="dy"><h4 class="cond">Samedi</h4><div class="ev"><b>Débutants</b><small>9h30 – 11h00</small><br><small>Bouraoui Ben Cherifa</small></div><div class="ev"><b>Improvers · pratique</b><small>15h00 – 16h30</small></div><div class="ev"><b>Avancé · pratique</b><small>17h00 – 19h00</small></div></div><div class="dy"><h4 class="cond">Dimanche</h4><div class="ev"><b>Intermédiaire · théorie</b><small>9h30 – 11h00</small><br><small>Dhafer Ktita</small></div><div class="ev"><b>Improvers</b><small>11h00 – 12h30</small><br><small>Bouraoui Ben Cherifa</small></div><div class="ev"><b>Débutants</b><small>15h00 – 16h30</small><br><small>Bouraoui Ben Cherifa</small></div><div class="ev"><b>Avancé · théorie</b><small>17h00 – 18h30</small><br><small>Dhafer Ktita</small></div></div></div><div class="gr rv" id="g-tunis" hidden><div class="dy off"><h4 class="cond">Lundi</h4><p class="closed">Fermé</p></div><div class="dy"><h4 class="cond">Mardi</h4><div class="ev"><b>Improvers</b><small>18h30 – 20h00</small><br><small>Achref Lahbacha</small></div></div><div class="dy"><h4 class="cond">Mercredi</h4><div class="ev"><b>Débutants</b><small>17h00 – 18h30</small><br><small>Achref Lahbacha</small></div></div><div class="dy"><h4 class="cond">Jeudi</h4><div class="ev"><b>Improvers</b><small>18h30 – 20h00</small><br><small>Achref Lahbacha</small></div></div><div class="dy"><h4 class="cond">Vendredi</h4><div class="ev"><b>Débutants · pratique</b><small>17h00 – 18h30</small><br><small>Achref Lahbacha</small></div><div class="ev"><b>Intermédiaire · pratique</b><small>18h30 – 20h00</small><br><small>Achref Lahbacha</small></div></div><div class="dy"><h4 class="cond">Samedi</h4><div class="ev"><b>Débutants</b><small>15h00 – 16h30</small><br><small>Achref Lahbacha</small></div></div><div class="dy"><h4 class="cond">Dimanche</h4><div class="ev"><b>Débutants</b><small>10h30 – 12h00</small><br><small>Achref Lahbacha</small></div><div class="ev"><b>Improvers</b><small>15h00 – 16h30</small><br><small>Achref Lahbacha</small></div><div class="ev"><b>Intermédiaire</b><small>17h30 – 18h30</small><br><small>Achref Lahbacha</small></div></div></div>
+<p class="sub rv" style="font-size:15px">Les horaires peuvent évoluer : contactez l'académie pour confirmer un créneau.</p>
+</div></section>
+
+<section class="sec" id="programmes">
+<h2 class="cond rv">Programmes et événements</h2>
+<details class="rv"><summary>Cours par niveau</summary><div>Débutants, Improvers, Intermédiaire et Avancé, à Sousse et à Tunis.</div></details>
+<details class="rv"><summary>Tournois</summary><div>Tournois internes et compétitions officielles, avec accompagnement des élèves.</div></details>
+<details class="rv"><summary>Sahel Chess Festival</summary><div>L'académie est partenaire du festival, dont la deuxième édition se tient à Monastir du 24 octobre au 1ᵉʳ novembre 2026.</div></details>
+<details class="rv"><summary>Stages et camps d'été</summary><div>[Dates et détails à renseigner.]</div></details>
+</section>
+
+<section class="sec" id="coachs" style="padding-top:0">
+<h2 class="cond rv">Nos coachs</h2>
+<h3 class="cond br rv">Sousse</h3>
+<div class="co">
+<div class="cc rv"><div class="pic"><img src="img/dhafer.jpg" alt="Dhafer Ktita"></div><h3 class="ser">Dhafer Ktita</h3><p>Fondateur, Sousse</p></div>
+<div class="cc rv"><div class="pic"><img src="img/oussema.jpg" alt="Oussema Douissa"></div><h3 class="ser">Oussema Douissa</h3><p>Entraîneur, Sousse</p></div>
+<div class="cc rv"><div class="pic"><img src="img/bouraoui.jpg" alt="Bouraoui Ben Cherifa"></div><h3 class="ser">Bouraoui Ben Cherifa</h3><p>Entraîneur, Sousse</p></div>
+</div>
+<h3 class="cond br rv">Tunis</h3>
+<div class="co">
+<div class="cc rv"><div class="pic"><img src="img/achref.png" alt="Achref Lahbacha"></div><h3 class="ser">Achref Lahbacha</h3><p>Maître International · <a href="https://lichess.org/coach/AchrefLahbecha" style="text-decoration:underline">Lichess</a></p></div>
+
+</div></section>
+
+<section class="sec" id="presse" style="padding-top:0">
+<h2 class="cond rv">Ils parlent de nous</h2>
+<p class="sub rv">La fédération tunisienne, la FIDE et ChessBase parlent de l'académie.</p>
+<div class="fte rv"><img src="img/classement-fte.png" alt="Classement FTE des associations par nombre de licenciés, saison 2026"><div><small>Fédération tunisienne des échecs · 22 novembre 2026</small><h3 class="ser">Smart Chess Academy, première association de Tunisie par le nombre de licenciés</h3><p class="sub">Dans son classement de la saison 2026, la fédération place l'académie en tête avec 142 licenciés, devant le Club d'échecs de Sfax (127) et le Club d'échecs de Djerba (111).</p></div></div>
+<div class="pr">
+<a class="rv" href="https://en.chessbase.com/post/sahel-chess-festival-2025" target="_blank" rel="noopener"><small>ChessBase · 25 septembre 2025</small><h3 class="ser">1ᵉʳ Sahel Chess Festival à Monastir</h3><p>Pour la première édition, un large contingent de joueurs tunisiens venait de l'académie de Sousse, alors récemment ouverte. L'un de nos jeunes a remporté l'Open C.</p></a>
+<a class="rv" href="https://en.chessbase.com/post/sahel-chess-festival-2026-preview" target="_blank" rel="noopener"><small>ChessBase · 11 juillet 2026</small><h3 class="ser">Le festival prépare sa deuxième édition</h3><p>Grâce au partenariat avec Smart Chess Academy, basée à Sousse et désormais présente à Tunis, de nombreux jeunes Tunisiens sont attendus. Dhafer Ktita y est présenté comme le fondateur.</p></a>
+<a class="rv" href="https://en.chessbase.com/post/sahel-chess-festival-2026-report" target="_blank" rel="noopener"><small>ChessBase · 10 novembre 2026</small><h3 class="ser">Le Sahel Chess Festival bâtit des ponts entre l'Afrique et le monde</h3><p>Le reportage consacre une section à la nouvelle génération : l'académie a presque fermé pendant le festival, la plupart de ses élèves étant à Monastir. Dhafer Ktita a aidé à organiser l'événement et a joué l'Open B. Plusieurs « Smarties » y ont remporté des médailles.</p></a>
+<a class="rv" href="https://www.fide.com/sahel-chess-festival-bringing-the-world-of-chess-to-africa/" target="_blank" rel="noopener"><small>FIDE · Fédération internationale des échecs</small><h3 class="ser">Sahel Chess Festival : le monde des échecs en Afrique</h3><p>Le site de la FIDE reprend le récit du festival : l'académie a presque fermé ses portes, ses élèves, les « Smarties », étant à Monastir. Elle y présente Dhafer Ktita comme directeur de l'académie et acteur clé de l'organisation.</p></a>
+</div></section>
+
+<section class="cta"><div class="sec">
+<h2 class="cond rv" style="margin:auto">Venez essayer. Votre enfant va aimer.</h2>
+<p class="sub rv" style="margin:16px auto 30px">Contactez la branche la plus proche, on vous répond vite.</p>
+<a class="btn" href="https://www.smartchessacademy.com/registration" style="background:var(--sand);color:var(--ink)">S'inscrire</a> <button class="btn o" id="oc2">Nous contacter</button>
+</div></section>
+</main>
+
+<section class="sec" id="partenaires"><h2 class="cond rv">Partenaires</h2><p class="sub rv">Ceux qui font vivre les échecs avec nous, en Tunisie et dans le monde.</p><div class="pg"><a class="pt rv" href="https://www.facebook.com/profile.php?id=100065353815771" target="_blank" rel="noopener"><span class="lg" style="background:#fff"><img class="rd" src="img/p-fte.png" alt="Fédération Tunisienne des Échecs"></span><b>Fédération Tunisienne des Échecs</b><span>Page officielle</span></a><a class="pt rv" href="https://www.fide.com/" target="_blank" rel="noopener"><span class="lg" style="background:#eaeef3"><img src="img/p-fide.png" alt="FIDE"></span><b>FIDE</b><span>fide.com</span></a><a class="pt rv" href="https://chess-mall.tn/" target="_blank" rel="noopener"><span class="lg" style="background:#ffffff"><img src="img/p-chessmall.png" alt="Chess Mall"></span><b>Chess Mall</b><span>chess-mall.tn</span></a><a class="pt rv" href="https://sahelchessfestival.com/" target="_blank" rel="noopener"><span class="lg" style="background:#0b0c11"><img src="img/p-sahel.png" alt="Sahel Chess Festival"></span><b>Sahel Chess Festival</b><span>sahelchessfestival.com</span></a><a class="pt rv" href="https://www.chessbase.in/" target="_blank" rel="noopener"><span class="lg" style="background:#ffffff"><img src="img/p-chessbase.png" alt="ChessBase India"></span><b>ChessBase India</b><span>chessbase.in</span></a></div></section>
+<footer><div class="fg">
+<div><img class="flogo" src="img/logo.png" alt="Smart Chess Academy"></div>
+<div><h5 class="cond">Sousse</h5><p>Immeuble Ben Hammouda, Sahloul 4, Sousse</p><a href="tel:+21621678900">+216 21 678 900</a><a href="tel:+21673805484">+216 73 805 484</a></div>
+<div><h5 class="cond">Tunis</h5><p>Avenue Hedi Nouira, Cité Ennasr 2, Immeuble Mirmar Bloc B, Tunis</p><a href="tel:+21628776432">+216 28 776 432</a></div>
+<div><h5 class="cond">Contact</h5><a href="mailto:smartchessacademytunisie@gmail.com">smartchessacademytunisie@gmail.com</a><a href="https://www.smartchessacademy.com/registration">Inscrire un élève</a><a href="https://app.smartchessacademy.com/login">Espace membres</a><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></div>
+</div></footer>
+
+<dialog id="reg"><div class="mb"><button class="x" id="rx" aria-label="Fermer">×</button>
+<h3 class="ser">S'inscrire</h3><p class="rsub">Laissez-nous vos coordonnées : un coach de l'académie vous rappelle pour proposer le groupe et le créneau adaptés.</p>
+<form id="rf" novalidate>
+<div class="fr"><label><input type="radio" name="who" value="child" checked> Mon enfant</label><label><input type="radio" name="who" value="adult"> Moi</label></div>
+<label>Nom et prénom du joueur *<input name="name" required autocomplete="name"></label>
+<label>Date de naissance *<input name="birth" type="date" required></label>
+<label class="pw">Nom du parent *<input name="parent" autocomplete="name"></label>
+<label>Téléphone *<input name="phone" type="tel" required autocomplete="tel" placeholder="+216 …"></label>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
+<label>Lieu préféré *<select name="branch" required><option value="">Choisir</option><option value="sousse">Sousse</option><option value="tunis">Tunis</option></select></label>
+<label>Niveau actuel<select name="level"><option value="">Choisir</option><option value="beginner">Débutant</option><option value="advanced">Avancé</option><option value="unknown">Je ne sais pas</option></select></label>
+<label>Message<textarea name="notes" rows="3"></textarea></label>
+<button class="btn" type="submit" id="rs">Envoyer ma demande</button>
+<p class="rmsg" id="rm" role="status"></p>
+</form></div></dialog>
+<dialog id="dlg"><div class="mb"><button class="x" id="cx" aria-label="Fermer">×</button>
+<h3 class="ser">Nous contacter</h3>
+<div class="r"><b>Sousse</b><br>Immeuble Ben Hammouda, Sahloul 4<div class="soc"><a class="btn wa" href="https://wa.me/21621678900" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp +216 21 678 900</a><a class="btn o" href="tel:+21673805484">Appeler +216 73 805 484</a></div></div>
+<div class="r"><b>Tunis</b><br>Cité Ennasr 2, Immeuble Mirmar Bloc B<div class="soc"><a class="btn wa" href="https://wa.me/21628776432" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp +216 28 776 432</a></div></div>
+<div class="r"><b>Nos réseaux</b><div class="soc"><a class="btn fbk" href="https://m.me/61575530577638" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Messenger</a></div></div>
+<div class="r"><a class="btn o" href="https://www.smartchessacademy.com/registration">S'inscrire</a></div>
+</div></dialog>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.ph').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,n=+el.dataset.n;let i=0;const t=setInterval(()=>{i++;el.textContent=i;if(i>=n)clearInterval(t)},180);co.unobserve(el)}}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.gr').forEach(g=>g.hidden=g.id!==b.dataset.g)});
+const d=document.getElementById('dlg');
+['oc','oc2','oc3','oc4'].forEach(id=>document.getElementById(id).onclick=()=>d.showModal());
+document.getElementById('cx').onclick=()=>d.close();
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+
+(function(){
+var SB_URL='https://bepxmutqhzbhopvaicsh.supabase.co',SB_KEY='sb_publishable_KwRZXfi8AP0ejEFq0gVexQ_hihoStle';
+var rg=document.getElementById('reg'),rf=document.getElementById('rf'),rm=document.getElementById('rm');
+function openReg(e){if(!SB_KEY){return}e.preventDefault();var c=document.getElementById('dlg');if(c&&c.open)c.close();rg.showModal()}
+document.querySelectorAll('a[href="https://www.smartchessacademy.com/registration"]').forEach(function(a){a.addEventListener('click',openReg)});
+document.getElementById('rx').onclick=function(){rg.close()};if(/^\/registration\/?$/.test(location.pathname)){try{rg.showModal()}catch(e){}}
+var par=rf.querySelector('.pw');rf.who.forEach?0:0;
+rf.addEventListener('change',function(){var ch=rf.querySelector('[name=who]:checked').value==='child';par.style.display=ch?'':'none'});
+function norm(p){var d=String(p).replace(/\D/g,'');if(d.indexOf('00216')===0)d=d.slice(5);else if(d.indexOf('216')===0&&d.length>8)d=d.slice(3);return d}
+function age(b){var d=new Date(b),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+rf.addEventListener('submit',function(e){e.preventDefault();rm.className='rmsg';rm.textContent='';
+var f=rf,who=f.querySelector('[name=who]:checked').value,name=f.name.value.trim(),ph=f.phone.value.trim(),bd=f.birth.value,br=f.branch.value,pa=f.parent.value.trim();
+if(!name||!ph||!bd||!br||(who==='child'&&!pa)||norm(ph).length<8){rm.className='rmsg err';rm.textContent='Merci de remplir les champs marqués d\u2019une étoile, avec un numéro de téléphone valide.';return}
+var b=document.getElementById('rs');b.disabled=true;
+var row={parent_name:who==='child'?pa:null,phone_number:ph,phone_normalized:norm(ph),child_name:name,child_age:age(bd),email:f.email.value.trim()||null,participant_type:who,birth_date:bd,branch:br,level_interest:f.level.value||null,is_mobile_between_branches:false,program_interest:'normal_pack',source:'website',notes:f.notes.value.trim()||null};
+fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(row)}).then(function(r){
+if(r.ok){f.reset();rm.textContent='Merci ! Votre demande est enregistrée. Nous vous rappelons très vite.';return}
+return r.json().catch(function(){return{}}).then(function(j){if(r.status===409||(j&&j.code==='23505')){rm.textContent='Votre demande est déjà enregistrée. Nous vous rappelons très vite.'}else{rm.className='rmsg err';rm.textContent='Envoi impossible pour le moment. Écrivez-nous sur WhatsApp ou Messenger.'}})
+}).catch(function(){rm.className='rmsg err';rm.textContent='Envoi impossible pour le moment. Écrivez-nous sur WhatsApp ou Messenger.'}).then(function(){b.disabled=false})});
+})();
+</script>
+<script data-goatcounter="https://smartchessacademy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
